@@ -1,6 +1,6 @@
 [build-system]
 requires = [
-	"cmake>=4",
+	"cmake>=4.5.1",
 	"cython",
 	"setuptools",
 	"setuptools-scm>=8",
