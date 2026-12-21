@@ -13,7 +13,7 @@ jobs:
         os:
           - ubuntu-latest
           - macOS-latest
-          # - windows-latest
+          - windows-latest
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
@@ -28,12 +28,16 @@ jobs:
         brew install boost
         brew install libomp
         brew install eigen
-    - name: cmake
+    - name: Windows dependencies
+      if: runner.os == 'Windows'
+      run: |
+        choco install boost-msvc-14.3
+    - name: Configure CMake
       run: |
         cmake -E make_directory build
         cd build
         cmake -DCOMPILE_TESTS=ON ..
-    - name: Compile
+    - name: Build
       working-directory: build
       run: cmake --build . -j2
     - name: Test
