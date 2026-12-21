@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 4.5)
 
 if (WIN32)
     set(Boost_USE_STATIC_LIBS OFF)

@@ -1,2 +1,9 @@
 [build-system]
-requires = ["setuptools", "wheel", "cmake>=3.10"]
+requires = [
+	"cmake>=4.5",
+	"cython",
+	"setuptools",
+	"setuptools-scm>=8",
+	"wheel",
+]
+build-backend = "setuptools.build_meta"
