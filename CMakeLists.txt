@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.5)
+cmake_minimum_required(VERSION 3.30)
 
 if (WIN32)
     set(Boost_USE_STATIC_LIBS OFF)
@@ -98,9 +98,8 @@ endif()
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake/modules)
 
 # We need boost
-find_package(Boost 1.41.0 REQUIRED COMPONENTS
+find_package(Boost 1.69.0 REQUIRED COMPONENTS
   program_options
-  system
   thread
   unit_test_framework
 )
