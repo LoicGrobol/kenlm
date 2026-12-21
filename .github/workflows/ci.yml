@@ -8,14 +8,26 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - macOS-latest
+          # - windows-latest
+    runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
-    - name: dependencies
+    - name: Ubuntu dependencies
+      if: ${{ runner.os }} == "LINUX"  # Github Linux runners are ubuntus, right?
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential libboost-all-dev cmake zlib1g-dev libbz2-dev liblzma-dev
+    - name: MacOS dependencies
+      if: ${{ runner.os }} == "MacOS"
+      run: |
+        brew install boost
+        brew install libomp
+        brew install eigen
     - name: cmake
       run: |
         cmake -E make_directory build
