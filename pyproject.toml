@@ -1,6 +1,5 @@
 [build-system]
 requires = [
-	"cmake >= 4",  # To build KenLM
 	"cython >= 3.1",  # For abi3
 	"setuptools >= 82",
 	"setuptools-scm >= 8",  # To copy C++ source files Cmake stuff at python build time
@@ -9,6 +8,13 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [tool.cibuildwheel]
-before-all = "uname -a"
 build = ["cp312-*"]
 build-frontend = "build[uv]"
+skip = ["*-musllinux*", "*-manylinux_i686"]
+
+[tool.cibuildwheel.linux]
+before-all = "yum install -y boost cmake zlib-devel bzip2-devel xz-devel"
+manylinux-x86_64-image = "manylinux_2_34"
+
+[tool.cibuildwheel.macos]
+before-build = "brew install boost libomp eigen"
