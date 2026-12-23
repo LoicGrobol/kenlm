@@ -2,8 +2,13 @@
 requires = [
 	"cmake >= 4",  # To build KenLM
 	"cython >= 3.1",  # For abi3
-	"setuptools >= 84.2",  # For abi3t should we want it
+	"setuptools >= 82",
 	"setuptools-scm >= 8",  # To copy C++ source files Cmake stuff at python build time
 	"wheel",
 ]
 build-backend = "setuptools.build_meta"
+
+[tool.cibuildwheel]
+before-all = "uname -a"
+build = ["cp312-*"]
+build-frontend = "build[uv]"
