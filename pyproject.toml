@@ -9,7 +9,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.cibuildwheel]
 build = ["cp312-*"]
-build-frontend = "build[uv]"
 skip = ["*-musllinux*", "*-manylinux_i686"]
 
 [tool.cibuildwheel.linux]
