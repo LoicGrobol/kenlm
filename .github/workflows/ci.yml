@@ -10,21 +10,10 @@ jobs:
   build:
     strategy:
       matrix:
-        include:
-          - os: linux-intel
-            runs-on: ubuntu-latest
-          - os: linux-arm
-            runs-on: ubuntu-24.04-arm
-          # - os: windows-intel
-          #   runs-on: windows-latest
-          # - os: windows-arm
-          #   runs-on: windows-11-arm
-          - os: macos-intel
-            # macos-15-intel is the last x86_64 runner
-            runs-on: macos-15-intel
-          - os: macos-arm
-            # macos-14+ (including latest) are ARM64 runners
-            runs-on: macos-latest
+        -os:
+          - ubuntu-latest
+          - macos-15-intel
+          - macos-latest
         python-version:
           - "3.15"
     runs-on: ${{ matrix.os }}
