@@ -37,9 +37,26 @@ jobs:
         cmake -E make_directory build
         cd build
         cmake -DCOMPILE_TESTS=ON ..
-    - name: Build
+    - name: Build KenLM
       working-directory: build
       run: cmake --build . -j2
-    - name: Test
+    - name: Test KenLM
       working-directory: build
       run: ctest -j2
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        cache-dependency-glob: "**/pyproject.toml"
+        cache-suffix: lint-py${{ matrix.python-version }}-${{ matrix.os }}
+        enable-cache: true
+    - name: Build Python sdist
+      if: runner.os == 'LINUX' # Github Linux runners are ubuntus, right?
+      run: uv build --python ${{ matrix.python-version }} --sdist
+    - name: Build Python wheels
+      run: uv build --python ${{ matrix.python-version }} --wheel
+    - name: Check wheels
+      run: uvx abi3audit dist/**.whl
+    - uses: actions/upload-artifact@v5
+      with:
+        name: dist-wheel
+        path: ./dist/*.whl ./dist/*.tar.gz

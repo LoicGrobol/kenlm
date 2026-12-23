@@ -1,12 +1,14 @@
-from setuptools import setup, Extension
-from setuptools.command.build_ext import build_ext as _build_ext
 import glob
-import platform
-import subprocess
 import os
-import sys
+import platform
 import re
+import subprocess
+import sys
 from pathlib import Path
+
+from Cython.Build import cythonize
+from setuptools import Extension, setup
+from setuptools.command.build_ext import build_ext as _build_ext
 
 
 # Does gcc compile with this header and library?
@@ -138,22 +140,29 @@ class build_ext(_build_ext):
         return _build_ext.run(self)
 
 
-ext_modules = [
-    Extension(
-        name="kenlm",
-        sources=[*FILES, "python/kenlm.pyx"],
-        language="c++",
-        include_dirs=[".", *INCLUDE_PATHS],
-        depends=["python/BuildStandalone.cmake"],
-        libraries=LIBS,
-        extra_compile_args=ARGS,
-    ),
-]
+ext_modules = cythonize(
+    [
+        Extension(
+            depends=["python/BuildStandalone.cmake"],
+            extra_compile_args=ARGS,
+            include_dirs=[".", *INCLUDE_PATHS],
+            language="c++",
+            libraries=LIBS,
+            define_macros=[
+                ("Py_LIMITED_API", 0x030C0000),
+            ],
+            name="kenlm",
+            py_limited_api=True,
+            sources=[*FILES, "python/kenlm.pyx"],
+        ),
+    ]
+)
 
 setup(
-    name="kenlm",
-    version="0.2.0",
-    ext_modules=ext_modules,
     cmdclass={"build_ext": build_ext},
+    ext_modules=ext_modules,
     include_package_data=True,
+    name="kenlm",
+    options={"bdist_wheel": {"py_limited_api": "cp312"}},
+    version="0.2.0",
 )

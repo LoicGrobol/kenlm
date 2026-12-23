@@ -1,9 +1,9 @@
 [build-system]
 requires = [
-	"cmake>=4",
-	"cython",
-	"setuptools",
-	"setuptools-scm>=8",
+	"cmake >= 4",  # To build KenLM
+	"cython >= 3.1",  # For abi3
+	"setuptools >= 84.2",  # For abi3t should we want it
+	"setuptools-scm >= 8",  # To copy C++ source files Cmake stuff at python build time
 	"wheel",
 ]
 build-backend = "setuptools.build_meta"
