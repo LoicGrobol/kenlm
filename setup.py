@@ -11,47 +11,6 @@ from setuptools import Extension, setup
 from setuptools.command.build_ext import build_ext as _build_ext
 
 
-# Use an environment variable
-max_order = os.getenv("MAX_ORDER", "6")
-
-print(f"Will build with KenLM max_order set to {max_order}")
-
-FILES = (
-    glob.glob("util/*.cc")
-    + glob.glob("lm/*.cc")
-    + glob.glob("util/double-conversion/*.cc")
-    + glob.glob("python/*.cc")
-)
-FILES = [fn for fn in FILES if not (fn.endswith("main.cc") or fn.endswith("test.cc"))]
-
-# We don't need -std=c++11 but python seems to be compiled with it now.  https://github.com/kpu/kenlm/issues/86
-ARGS = [
-    "-O3",
-    "-DNDEBUG",
-    f"-DKENLM_MAX_ORDER={max_order}",
-    "-std=c++11",
-    "-DHAVE_ZLIB",
-    "-DHAVE_BZLIB",
-    "-DHAVE_XZLIB",
-]
-INCLUDE_PATHS = []
-
-if platform.system() == "Linux":
-    LIBS = ["stdc++", "rt"]
-    ARGS.append("-DHAVE_CLOCKGETTIME")
-elif platform.system() == "Darwin":
-    LIBS = ["c++"]
-else:
-    LIBS = []
-
-LIBS.extend(["z", "bz2", "lzma"])
-
-# Attempted fix to https://github.com/kpu/kenlm/issues/186 and https://github.com/kpu/kenlm/issues/197
-if platform.system() == "Darwin":
-    ARGS += ["-stdlib=libc++", "-mmacosx-version-min=10.7"]
-    INCLUDE_PATHS.append("/usr/local/include")
-
-
 class build_ext(_build_ext):
     def run(self):
         try:
@@ -106,6 +65,42 @@ class build_ext(_build_ext):
 
         return _build_ext.run(self)
 
+
+# Use an environment variable
+max_order = os.getenv("MAX_ORDER", "6")
+
+print(f"Will build with KenLM max_order set to {max_order}")
+
+FILES = (
+    glob.glob("util/*.cc")
+    + glob.glob("lm/*.cc")
+    + glob.glob("util/double-conversion/*.cc")
+    + glob.glob("python/*.cc")
+)
+FILES = [fn for fn in FILES if not (fn.endswith("main.cc") or fn.endswith("test.cc"))]
+
+# We don't need -std=c++11 but python seems to be compiled with it now.  https://github.com/kpu/kenlm/issues/86
+ARGS = [
+    "-O3",
+    "-DNDEBUG",
+    f"-DKENLM_MAX_ORDER={max_order}",
+    "-std=c++11",
+    "-DHAVE_ZLIB",
+    "-DHAVE_BZLIB",
+    "-DHAVE_XZLIB",
+]
+INCLUDE_PATHS = []
+
+LIBS = ["z", "bz2", "lzma"]
+
+if platform.system() == "Linux":
+    LIBS.extend(["stdc++", "rt"])
+    ARGS.append("-DHAVE_CLOCKGETTIME")
+elif platform.system() == "Darwin":
+    LIBS.append("c++")
+    # Attempted fix to https://github.com/kpu/kenlm/issues/186 and https://github.com/kpu/kenlm/issues/197
+    ARGS.extend(["-stdlib=libc++", "-mmacosx-version-min=10.7"])
+    INCLUDE_PATHS.append("/usr/local/include")
 
 ext_modules = cythonize(
     [
