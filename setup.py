@@ -72,7 +72,7 @@ class build_ext(_build_ext):
         source_dir = str(Path(__file__).absolute().parent)
 
         cmake_args = [
-            "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=" + ext_dir,
+            f"-DCMAKE_LIBRARY_OUTPUT_DIRECTORY={ext_dir}",
             "-DBUILD_SHARED_LIBS=ON",
             "-DBUILD_PYTHON_STANDALONE=ON",
             f"-DKENLM_MAX_ORDER={max_order}",
@@ -84,22 +84,16 @@ class build_ext(_build_ext):
             cmake_args.extend(
                 [
                     "-DCMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=ON",
-                    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_{}={}".format(
-                        cfg.upper(), ext_dir
-                    ),
-                    "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY_{}={}".format(
-                        cfg.upper(), ext_dir
-                    ),
-                    "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_{}={}".format(
-                        cfg.upper(), ext_dir
-                    ),
+                    f"-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_{cfg.upper()}={ext_dir}",
+                    f"-DCMAKE_LIBRARY_OUTPUT_DIRECTORY_{cfg.upper()}={ext_dir}",
+                    f"-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_{cfg.upper()}={ext_dir}",
                 ]
             )
             if sys.maxsize > 2**32:
                 cmake_args.extend(["-A", "x64"])
             build_args.extend(["--", "/m"])
         else:
-            cmake_args.extend(["-DCMAKE_BUILD_TYPE=" + cfg])
+            cmake_args.append(f"-DCMAKE_BUILD_TYPE={cfg}")
             build_args.extend(["--", "-j4"])
 
         env = {
