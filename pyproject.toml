@@ -1,11 +1,23 @@
 [build-system]
 requires = [
-	"cython >= 3.1",  # For abi3
+	"cython >= 3.1", # For abi3
 	"setuptools >= 82",
-	"setuptools-scm >= 8",  # To copy C++ source files Cmake stuff at python build time
+	"setuptools-scm >= 8", # To copy C++ source files and Cmake stuff at python build time
 	"wheel",
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+authors = [
+	{ name = "Ken Heafield" },
+	{ name = "Morgan Grobol", email = "morgan.grobol@tuta.com" },
+]
+license = "LGPL-2.1"
+name = "kenlm-pack"
+version = "0.2.0"
+
+[tool.setuptools.package-dir]
+kenlm = "python"
 
 [tool.cibuildwheel]
 build = ["cp312-*"]

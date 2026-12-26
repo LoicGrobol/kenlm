@@ -162,7 +162,5 @@ setup(
     cmdclass={"build_ext": build_ext},
     ext_modules=ext_modules,
     include_package_data=True,
-    name="kenlm",
     options={"bdist_wheel": {"py_limited_api": "cp312"}},
-    version="0.2.0",
 )
