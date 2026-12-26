@@ -47,19 +47,20 @@ jobs:
       run: ctest -j2
 
   build_wheels:
-    name: Build wheels for ${{ matrix.alias }}
-    runs-on: ${{ matrix.os }}
+    name: Build wheels for ${{ matrix.os }}
+    runs-on: ${{ matrix.runs-on }}
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
-            alias: Linux intel
+          - os: linux-intel
+            runs-on: ubuntu-latest
           # - os: windows-intel
           #   runs-on: windows-latest
           # - os: windows-arm
           #   runs-on: windows-11-arm
-          - os: macos-latest
-            alias: Mac OS arm
+          - os: macos-arm
+            runs-on: macos-latest
+
     steps:
       - uses: actions/checkout@v7
         with:
